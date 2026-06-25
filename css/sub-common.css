@@ -993,9 +993,13 @@ html{scroll-behavior: smooth;}
 }
 
 .cost-cta{
-  background-color: #ffdc2f;
   padding: 80px 40px;
   text-align: center;
+  background-color: #ffdc2f;
+}
+.cost-cta-inner{
+  max-width: 900px;
+  margin: 0 auto;
 }
 .cost-cta h3{
   font-size: 28px;

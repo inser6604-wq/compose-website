@@ -21,42 +21,38 @@
   </div>
 
   <div id="wrap">
-      <div class="swiper mySwiper">
-        <div class="swiper-wrapper">
+    <div class="swiper mySwiper">
+      <div class="swiper-wrapper">
         <div class="swiper-slide">
-        <div class="description">
-          <h2>가장 빠른 창업</h2>
-          <h3>컴포즈커피</h3>
-          <span>합리적인 창업 비용으로<br>
-          누구나 성공할 수 있는 커피 프랜차이즈</span>
-          <div class="description-btns">
-            <a href="sub10-onlinecounsel.html" target="_blank" class="btn-counsel">
-              가맹상담 신청 <i class="fa-solid fa-arrow-right"></i>
-            </a>
-            <a href="sub7-expectcost.html" target="_blank" class="btn-cost">
-              예상 비용 확인하기 <i class="fa-solid fa-arrow-right"></i>
-            </a>
-          </div>
-      </div>
-      </div>
-      <div class="swiper-slide">
-        <div class="description">
-        </div>
-      </div>
-      <div class="swiper-slide">
-        <div class="description">
+          <div class="description">
+            <h2>가장 빠른 창업</h2>
+            <h3>컴포즈커피</h3>
+            <span>합리적인 창업 비용으로<br>
+            누구나 성공할 수 있는 커피 프랜차이즈</span>
+            <div class="description-btns">
+              <a href="sub10-onlinecounsel.html" target="_blank" class="btn-counsel">
+                가맹상담 신청 <i class="fa-solid fa-arrow-right"></i>
+              </a>
+              <a href="sub7-expectcost.html" target="_blank" class="btn-cost">
+                예상 비용 확인하기 <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
           </div>
         </div>
+        <div class="swiper-slide">
+          <div class="description"></div>
+        </div>
+        <div class="swiper-slide">
+          <div class="description"></div>
+        </div>
       </div>
-    </div>
-    
-    <div class="mouse-scroll">
-  <div class="scroll-wheel"></div>
-  <span>scroll down</span>
-</div>
-    <div class="swiper-button-next"></div>
-    <div class="swiper-button-prev"></div>
-    <div class="swiper-pagination"></div>
+      <div class="mouse-scroll">
+        <div class="scroll-wheel"></div>
+        <span>scroll down</span>
+      </div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-pagination"></div>
     </div>
 
     <section class="why-compose">
@@ -308,8 +304,12 @@
 </section>
 
 <section class="start-up-story">
+  <div class="story-section-header">
+    <h2>창업성공스토리</h2>
+    <p>컴포즈와 함께 성장한 점주님들의 이야기</p>
+  </div>
   <div class="swiper storySwiper">
-    <div class="swiper-wrapper scroll-item up-in">
+    <div class="swiper-wrapper">
 
       <div class="swiper-slide story-slide01">
         <div class="story-description">
@@ -336,9 +336,13 @@
       </div>
 
     </div>
-    <div class="story-swiper-button-next"></div>
-    <div class="story-swiper-button-prev"></div>
-    <div class="story-swiper-pagination"></div>
+    <button type="button" class="story-swiper-button-prev" aria-label="이전 슬라이드">
+      <i class='bx bx-chevron-left'></i>
+    </button>
+    <button type="button" class="story-swiper-button-next" aria-label="다음 슬라이드">
+      <i class='bx bx-chevron-right'></i>
+    </button>
+    <div class="swiper-pagination story-swiper-pagination"></div>
   </div>
 </section>
 
@@ -442,6 +446,7 @@
 </section>
 
       <footer include-html="footer.html"></footer>
+  </div>
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
 
