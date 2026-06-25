@@ -1,0 +1,20 @@
+@import url(reset.css);
+@import url(header.css);
+@import url(footer.css);
+@import url(sub-common.css);
+@import url(font.css);
+@import url(scroll.css);
+
+body {
+  font-family: 'Pretendard';
+  min-height: 100vh;
+  padding-top: 80px;
+}
+
+#wrap {
+  min-height: calc(100vh - 80px);
+}
+
+.sub-wrap {
+  min-height: calc(100vh - 80px);
+}
