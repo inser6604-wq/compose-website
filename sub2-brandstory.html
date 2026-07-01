@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>컴포즈커피-브랜드 스토리</title>
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <link rel="shortcut icon" href="image/compose-logo.png">
+    <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -63,7 +63,6 @@
   </section>
     
       <div class="top-common">
-    <header include-html="header.html"></header>
     <div class="location">
         <a href="index.html">홈</a>
         <span>&gt; 브랜드 소개 &gt;</span>
@@ -139,16 +138,13 @@
     <footer include-html="footer.html"></footer>
   </div>
     <script src="js/includeHTML.js"></script>
-    <script src="js/includeRouter.js"></script>
     <script src="js/index.js"></script>
     <script src="js/sub-script.js"></script>
     <script src="js/scroll.js"></script>
     <script>
-      includeHTML( function () {
+      includeHTML(function () {
         initAll();
-        includeRouter( function () {
-          initAll();
-        });
+        if (typeof initMenu === 'function') initMenu();
       });
     </script>
 </body>

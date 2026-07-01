@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>컴포즈커피-온라인 상담</title>
   <link href="https://cdn.boxicons.com/3.0.8/fonts/basic/boxicons.min.css" rel="stylesheet">
-  <link rel="shortcut icon" href="image/compose-logo.jpg">
+  <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -109,16 +109,13 @@
   <footer include-html="footer.html"></footer>
     </div>
     <script src="js/includeHTML.js"></script>
-    <script src="js/includeRouter.js"></script>
     <script src="js/index.js"></script>
     <script src="js/sub-script.js"></script>
     <script src="js/scroll.js"></script>
     <script>
-      includeHTML( function () {
+      includeHTML(function () {
         initAll();
-        includeRouter( function () {
-          initAll();
-        });
+        if (typeof initMenu === 'function') initMenu();
       });
     </script>
 </body>

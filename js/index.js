@@ -1,25 +1,26 @@
-//hero slider
-function header(){
-let header = document.querySelector('header'),
-    mainMenuList = document.querySelectorAll('.main'),
-    headerHeight = header.offsetHeight,
-    subMenuHeight = 0;
-    
-    mainMenuList.forEach((sub) => {
-  sub.addEventListener('mouseenter', function(){
-    subMenuHeight = this.querySelector('.submenu').offsetHeight; 
-    header.style.height = `${headerHeight+subMenuHeight}px`;
+function header() {
+  const headerEl = document.querySelector('header');
+  if (!headerEl) return;
+
+  const mainMenuList = document.querySelectorAll('.main');
+  const headerHeight = headerEl.offsetHeight;
+
+  mainMenuList.forEach((sub) => {
+    sub.addEventListener('mouseenter', function () {
+      const subMenuHeight = this.querySelector('.submenu').offsetHeight;
+      headerEl.style.height = `${headerHeight + subMenuHeight}px`;
+    });
+    sub.addEventListener('mouseleave', function () {
+      headerEl.style.height = `${headerHeight}px`;
+    });
   });
-  sub.addEventListener('mouseleave', function(){
-    header.style.height = `${headerHeight}px`;
-  });
-});
 }
-function initAll(){
+
+function initAll() {
   header();
   countUp();
-  
-const processList = document.querySelector('.process-list');
+
+  const processList = document.querySelector('.process-list');
   const processIcons = document.querySelectorAll('.process-item i');
 
   if (processList) {
@@ -32,62 +33,61 @@ const processList = document.querySelector('.process-list');
     });
 
     processList.addEventListener('mouseleave', () => {
-      processIcons.forEach(icon => {
+      processIcons.forEach((icon) => {
         icon.classList.remove('active');
       });
     });
   }
 }
 
+const heroSwiperEl = document.querySelector('.mySwiper');
+if (heroSwiperEl) {
+  const swiper = new Swiper('.mySwiper', {
+    spaceBetween: 30,
+    effect: 'fade',
+    allowTouchMove: false,
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+    autoplay: {
+      delay: 3500,
+      disableOnInteraction: false,
+    },
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true,
+    },
+  });
 
-var swiper = new Swiper(".mySwiper", {
-  spaceBetween: 30,
-  effect: "fade",
-  allowTouchMove: false,
-  navigation: {
-    nextEl: ".swiper-button-next",
-    prevEl: ".swiper-button-prev",
-  },
-  autoplay: {
-    delay: 3500,
-    disableOnInteraction: false,
-  },
-  pagination: {
-    el: ".swiper-pagination",
-    clickable: true,
-  },
-});
+  heroSwiperEl.addEventListener('mouseenter', () => swiper.autoplay.stop());
+  heroSwiperEl.addEventListener('mouseleave', () => swiper.autoplay.start());
+}
 
-document.querySelector('.mySwiper').addEventListener('mouseenter', () => {
-  swiper.autoplay.stop();
-});
-document.querySelector('.mySwiper').addEventListener('mouseleave', () => {
-  swiper.autoplay.start();
-});
+if (document.querySelector('.storySwiper')) {
+  new Swiper('.storySwiper', {
+    navigation: {
+      nextEl: '.story-swiper-button-next',
+      prevEl: '.story-swiper-button-prev',
+    },
+    pagination: {
+      el: '.story-swiper-pagination',
+      clickable: true,
+    },
+    autoplay: {
+      delay: 4500,
+      disableOnInteraction: false,
+    },
+  });
+}
 
-var storySwiper = new Swiper(".storySwiper", {
-  navigation: {
-    nextEl: ".story-swiper-button-next",
-    prevEl: ".story-swiper-button-prev",
-  },
-  pagination: {
-    el: ".story-swiper-pagination",
-    clickable: true,
-  },
-  autoplay: {
-    delay: 4500,
-    disableOnInteraction: false,
-  },
-});
-
-
-//success count-up
 function countUp() {
   const statNums = document.querySelectorAll('.stat-num');
-  
-  const observer = new IntersectionObserver((entries) =>{
-    entries.forEach(entry => {
-      if(entry.isIntersecting){
+  if (!statNums.length) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
         const target = +entry.target.dataset.target;
         const suffix = entry.target.dataset.suffix;
         let count = 0;
@@ -100,11 +100,13 @@ function countUp() {
             count = target;
             clearInterval(timer);
           }
-          entry.target.textContent = Math.floor(count).toLocaleString() + suffix;}, 16);
+          entry.target.textContent = Math.floor(count).toLocaleString() + suffix;
+        }, 16);
 
-          observer.unobserve(entry.target);
+        observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.5});
-  statNums.forEach(el => observer.observe(el));
+  }, { threshold: 0.5 });
+
+  statNums.forEach((el) => observer.observe(el));
 }

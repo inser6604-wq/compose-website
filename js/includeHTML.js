@@ -6,7 +6,6 @@ function includeHTML(callback) {
     elmnt = z[i];
     /*search for elements with a certain atrribute:*/
     file = elmnt.getAttribute('include-html');
-    //console.log(file);
     if (file) {
       /*make an HTTP request using the attribute value as the file name:*/
       xhr = new XMLHttpRequest();
