@@ -9,10 +9,20 @@ body {
   font-family: 'Pretendard';
   min-height: 100vh;
   padding-top: 80px;
+  overflow-x: hidden;
 }
 
 #wrap {
   min-height: calc(100vh - 80px);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+header,
+footer {
+  width: 100%;
+  max-width: 100%;
 }
 
 .sub-wrap {

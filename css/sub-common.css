@@ -65,23 +65,32 @@ html{scroll-behavior: smooth;}
 /* brand-story */
 .sub-hero{
   width: 100%;
+  max-width: 100%;
   height: 550px;
   background-image: url(../image/sub-hero.svg); 
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  object-fit: cover;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
   color: #fff;
+  padding: 0 clamp(24px, 5vw, 60px);
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .sub-header{
   margin-bottom: 80px;
 }
+.subhero-content{
+  width: 100%;
+  max-width: 100%;
+}
 .subhero-left{
-  padding: 0 60px;
-  margin-bottom: 70px;
+  padding: 0;
+  margin-bottom: 40px;
 }
 .subhero-left h1{
   font-size: 80px;
@@ -109,9 +118,12 @@ html{scroll-behavior: smooth;}
 .hero-stats{
   display: flex;
   flex-direction: row;
-  justify-content: center;
+  flex-wrap: wrap;
+  justify-content: flex-start;
   align-items: center;
-  gap: 50px;
+  gap: clamp(24px, 4vw, 50px);
+  width: 100%;
+  max-width: 100%;
 }
 .stat-item{
   display: flex;
@@ -150,17 +162,29 @@ html{scroll-behavior: smooth;}
 
 .about{
   display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
   justify-content: space-between;
-  align-items: top;
+  align-items: flex-start;
+  gap: clamp(24px, 4vw, 48px);
   width: 100%;
+  max-width: 100%;
+  padding: 0 clamp(24px, 5vw, 80px);
+  box-sizing: border-box;
 }
 .about-left span,
 .about-left p{
   line-height: 1.8;
 }
-.about-left,
+.about-left{
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+}
 .about-right{
-  padding: 0 80px;
+  flex: 0 1 600px;
+  min-width: 0;
+  padding: 0;
 }
 .about-left span{
   text-transform: uppercase;
@@ -175,15 +199,22 @@ html{scroll-behavior: smooth;}
   font-weight: 700;
 }
 .about-right img{
-  width: 600px;
-  height: 400px;
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
   border-radius: 30px;
 }
 .history{
   width: 100%;
+  max-width: 100%;
   margin-top: 100px;
   background-color: #f1f1f1;
   padding: 20px;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 .promise-header,
 .promise-cards {
@@ -205,24 +236,30 @@ html{scroll-behavior: smooth;}
 .timeline-wrap{
   display: flex;
   justify-content: center;
+  width: 100%;
+  max-width: 100%;
   padding: 40px 20px 60px;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 .timeline-wrap img{
   display: block;
-  width: 1540px;
-  max-width: 110%;
+  width: min(1540px, 100%);
+  max-width: 100%;
   height: auto;
 }
 
 .promise{
   width: 100%;
+  max-width: 100%;
   height: 800px;
   background-color: #171717;
   background-image: url(../image/promise-bg.svg);
   background-size: contain;
   background-repeat: no-repeat;
   background-position: right center;
-
+  overflow: hidden;
+  box-sizing: border-box;
 }
 .promise-header{
   display: flex;

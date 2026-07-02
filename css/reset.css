@@ -8,11 +8,16 @@
 html,body{
 	width:100%; 
 	min-height:100%;
+  max-width: 100%;
 }
 
 html{
   overflow-y:auto;
   overflow-x:hidden; 
+}
+
+body{
+  overflow-x: hidden;
 }
 
 article, aside, details, figcaption, figure, span

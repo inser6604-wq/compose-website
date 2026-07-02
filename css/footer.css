@@ -7,6 +7,9 @@
   background: #242424;
   color: #fff;
   padding: 50px 50px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .footer-left{
